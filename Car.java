@@ -73,7 +73,7 @@ public class Car extends Vehical implements Comparable<Car>, Comparator<Car> {
 		Scanner sc = new Scanner(System.in);
 		int choice = 0;
 
-		while (choice != 7) {
+		while (choice != 18) {
 			System.out.println("\n----- CAR MANAGEMENT SYSTEM -----");
 
 			System.out.println("1. Add Car");
@@ -82,7 +82,17 @@ public class Car extends Vehical implements Comparable<Car>, Comparator<Car> {
 			System.out.println("4. Delete Car");
 			System.out.println("5. Display All Cars");
 			System.out.println("6. Sort And Show");
-			System.out.println("7. Exit");
+			System.out.println("7. Print All Cars");
+			System.out.println("8. Total Price of Cars");
+			System.out.println("9. Average Price");
+			System.out.println("10. Count Cars");
+			System.out.println("11. Max Price");
+			System.out.println("12. Min Price");
+			System.out.println("13. Cars that have Petrol as Fuel");
+			System.out.println("14. Cars that have Diesel as Fuel");
+			System.out.println("15. Cars that have CNG as Fuel");
+			System.out.println("16. Sort from Lower to Higher");
+			System.out.println("17. Sort from Higher To Lower");
 
 			System.out.println("Choose Option:");
 
@@ -116,6 +126,80 @@ public class Car extends Vehical implements Comparable<Car>, Comparator<Car> {
 				break;
 
 			case 7:
+				System.out.println("without Stream API");
+				printAllCars();
+				System.out.println("With Stream API");
+				printCarS();
+				break;
+
+			case 8:
+				System.out.println("without Stream API");
+				totalPrice();
+				System.out.println("With Stream API");
+				totalPriceS();
+				break;
+
+			case 9:
+				System.out.println("without Stream API");
+				avgPrice();
+				System.out.println("With Stream API");
+				averagePriceS();
+				break;
+
+			case 10:
+				System.out.println("without Stream API");
+				countCars();
+				System.out.println("With Stream API");
+				countCarsS();
+				break;
+
+			case 11:
+				System.out.println("without Stream API");
+				maxPrice();
+				System.out.println("With Stream API");
+				maxPriceS();
+				break;
+
+			case 12:
+				System.out.println("without Stream API");
+				minPrice();
+				System.out.println("With Stream API");
+				minPriceS();
+				break;
+
+			case 13:
+				System.out.println("without Stream API");
+				petrolasFuel();
+				System.out.println("With Stream API");
+				petrolCarsS();
+				break;
+
+			case 14:
+				System.out.println("without Stream API");
+				dieselasFuel();
+				System.out.println("With Stream API");
+				dieselCarsS();
+				break;
+
+			case 15:
+				System.out.println("without Stream API");
+				cngasFuel();
+				System.out.println("With Stream API");
+				cngCarsS();
+				break;
+
+			case 16:
+				System.out.println("Stream API");
+				sortHighToLow();
+				break;
+
+			case 17:
+				System.out.println("Stream API");
+				sortLowToHigh();
+				break;
+
+			case 18:
+				
 				System.out.println("Thank You!");
 				break;
 
@@ -192,17 +276,19 @@ public class Car extends Vehical implements Comparable<Car>, Comparator<Car> {
 	}
 
 	public static void addCar() {
+		if (cars.size() < 5) {
+			Car c = new Car();
+			c.acceptData();
 
-		Car c = new Car();
-		c.acceptData();
-
-		if (c.getFuel() != null) {
-			cars.add(c);
-			System.out.println("Car Added Successfully!");
+			if (c.getFuel() != null) {
+				cars.add(c);
+				System.out.println("Car Added Successfully!");
+			} else {
+				System.out.println("Car Not Added! Invalid Fuel Choice.");
+			}
 		} else {
-			System.out.println("Car Not Added! Invalid Fuel Choice.");
+			System.out.println("5 Cars Add");
 		}
-
 	}
 
 	public static void searchCar() {
@@ -325,6 +411,136 @@ public class Car extends Vehical implements Comparable<Car>, Comparator<Car> {
 		}
 	}
 
+	@Override
+	public String toString() {
+		return super.toString() + "Car [carModel=" + carModel + ", transmissionType=" + transmissionType + ", carType="
+				+ carType + ", sunroof=" + sunroof + ", Fuel Type = " + fuel + "]";
+	}
+
+//	Operations Without Stream API
+
+//1.
+	public void printAllCars() {
+		Iterator<Car> car_itr = cars.iterator();
+		while (car_itr.hasNext()) {
+			Car c = car_itr.next();
+			System.out.println(c);
+		}
+	}
+
+//2.
+	public void totalPrice() {
+		double total = 0;
+		Iterator<Car> car_itr = cars.iterator();
+		while (car_itr.hasNext()) {
+			Car c = car_itr.next();
+			total = total + c.getPrice();
+		}
+		System.out.println("Total Price Of Cars: " + total);
+	}
+
+//3.
+	public void avgPrice() {
+		double total = 0;
+		Iterator<Car> car_itr = cars.iterator();
+		while (car_itr.hasNext()) {
+			Car c = car_itr.next();
+			total = total + c.getPrice();
+		}
+		double avg = total / cars.size();
+		System.out.println("Average: " + avg);
+	}
+
+//4.
+	public void countCars() {
+		int count = cars.size();
+		System.out.println(count);
+	}
+
+//5.
+	public void maxPrice() {
+		double max = 0;
+		Iterator<Car> car_itr = cars.iterator();
+		while (car_itr.hasNext()) {
+			Car c = car_itr.next();
+			if (max < c.getPrice()) {
+				max = c.getPrice();
+			}
+		}
+		System.out.println("Max: " + max);
+	}
+
+//6.
+	public void minPrice() {
+		double min = 0;
+		Iterator<Car> car_itr = cars.iterator();
+		while (car_itr.hasNext()) {
+			Car c = car_itr.next();
+			if (min < c.getPrice()) {
+				min = c.getPrice();
+			}
+		}
+		System.out.println("Max: " + min);
+	}
+
+//7.
+	public void petrolasFuel() {
+		Iterator<Car> car_itr = cars.iterator();
+		while (car_itr.hasNext()) {
+			Car c = car_itr.next();
+			if (c.getFuel() instanceof Petrol) {
+				System.out.println(c);
+			}
+		}
+	}
+
+//8.
+	public void dieselasFuel() {
+		Iterator<Car> car_itr = cars.iterator();
+		while (car_itr.hasNext()) {
+			Car c = car_itr.next();
+			if (c.getFuel() instanceof Diesel) {
+				System.out.println(c);
+			}
+		}
+	}
+
+//9.
+	public void cngasFuel() {
+		Iterator<Car> car_itr = cars.iterator();
+		while (car_itr.hasNext()) {
+			Car c = car_itr.next();
+			if (c.getFuel() instanceof CNG) {
+				System.out.println(c);
+			}
+		}
+	}
+
+//10.
+	@Override
+	public int compareTo(Car o) {
+		if (this.getPrice() > o.getPrice()) {
+			return 1;
+		} else if (this.getPrice() < o.getPrice()) {
+			return -1;
+		} else {
+			return 0;
+		}
+	}
+
+//11.
+	@Override
+	public int compare(Car o1, Car o2) {
+		// TODO Auto-generated method stub
+		if (o1.getPrice() > o2.getPrice()) {
+			return -1;
+		} else if (o1.getPrice() < o2.getPrice()) {
+			return 1;
+		} else {
+			return 0;
+		}
+	}
+
 	public void sort() {
 		Collections.sort(cars);
 		Collections.sort(cars, new Car());
@@ -332,33 +548,82 @@ public class Car extends Vehical implements Comparable<Car>, Comparator<Car> {
 		printCar();
 	}
 
-	@Override
-	public int compareTo(Car o) {
-		// TODO Auto-generated method stub
-		if (this.getPrice() > o.getPrice())
-			return -1;
-		else if (this.getPrice() < o.getPrice())
-			return 1;
-		else
-			return 0;
+//	Operation with Stream API
+//1.
+	public void printCarS() {
+
+		cars.stream().forEach(c -> System.out.println(c));
+
 	}
 
-	@Override
-	public int compare(Car o1, Car o2) {
-		// TODO Auto-generated method stub
-		if (o1.getPrice() > o2.getPrice()) {
-			return 1;
-		} else if (o1.getPrice() < o2.getPrice()) {
-			return -1;
-		} else {
-			return 0;
-		}
+//2.
+	public void totalPriceS() {
+
+		double total = cars.stream().mapToDouble(c -> c.getPrice()).sum();
+
+		System.out.println("Total Price: " + total);
 	}
 
-	@Override
-	public String toString() {
-		return super.toString() + "Car [carModel=" + carModel + ", transmissionType=" + transmissionType + ", carType="
-				+ carType + ", sunroof=" + sunroof + ", Fuel Type = " + fuel + "]";
+//3.
+	public void averagePriceS() {
+
+		double avg = cars.stream().mapToDouble(c -> c.getPrice()).average().orElse(0);
+
+		System.out.println("Average Price: " + avg);
 	}
 
+//4.
+	public void countCarsS() {
+
+		long count = cars.stream().count();
+
+		System.out.println("Total Cars: " + count);
+	}
+
+//5.
+	public void maxPriceS() {
+
+		double max = cars.stream().mapToDouble(c -> c.getPrice()).max().orElse(0);
+
+		System.out.println("Maximum Price: " + max);
+	}
+
+//6.
+	public void minPriceS() {
+
+		double min = cars.stream().mapToDouble(c -> c.getPrice()).min().orElse(0);
+
+		System.out.println("Minimum Price: " + min);
+	}
+
+//7.
+	public void petrolCarsS() {
+
+		cars.stream().filter(c -> c.getFuel() instanceof Petrol).forEach(c -> System.out.println(c));
+	}
+
+//8.
+	public void dieselCarsS() {
+
+		cars.stream().filter(c -> c.getFuel() instanceof Diesel).forEach(c -> System.out.println(c));
+	}
+
+//9.
+	public void cngCarsS() {
+
+		cars.stream().filter(c -> c.getFuel() instanceof CNG).forEach(c -> System.out.println(c));
+	}
+
+//10.
+	public void sortLowToHigh() {
+
+		cars.stream().sorted(Comparator.comparingDouble(c -> c.getPrice())).forEach(c -> System.out.println(c));
+	}
+
+//11.
+	public void sortHighToLow() {
+
+		cars.stream().sorted(Comparator.comparingDouble((Car c) -> c.getPrice()).reversed())
+				.forEach(c -> System.out.println(c));
+	}
 }
